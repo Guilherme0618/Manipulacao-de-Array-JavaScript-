@@ -1,0 +1,61 @@
+
+const alunos = [
+    { nome: "Ana", nota: 8 },
+    { nome: "Carlos", nota: 5 },
+    { nome: "Mariana", nota: 9 },
+    { nome: "Joao", nota: 6 },
+    { nome: "Fernanada", nota: 4 }
+];
+
+console.log(alunos)
+
+
+const Status = alunos.map((aluno) => {
+    let situacao;
+
+    if (aluno.nota >= 7) {
+        situacao = "Aprovado"
+    }
+    else if (aluno.nota >= 5 && aluno.nota < 7) {
+        situacao = "Recuperacao"
+    }
+    else {
+        situacao = "Reprovado"
+    }
+
+    return {
+        nome: aluno.nome,
+        nota: aluno.nota,
+        situacao: situacao
+    };
+});
+
+console.log(Status);
+
+
+const Aprovados = Status.filter((aluno) => {
+    return aluno.situacao === "Aprovado"
+});
+console.log(Aprovados);
+console.log(Aprovados.map(situacao =>situacao.nome ));
+
+
+//outra forma//
+const Aprovados1_1 = Status.filter((alunos) => alunos.nota >7);
+console.log(Aprovados1_1);
+
+
+//Outra forma//
+
+const Aprovados2 = Status.filter(p => p.situacao === "Aprovado");
+console.log(Aprovados2);
+
+
+
+
+const media = alunos.reduce((acumulador, aluno) => acumulador + aluno.nota, 0);
+const Media_nota = media / alunos.length;
+console.log(Media_nota);
+
+
+//const media = alunos.reduce((acumulador, aluno) => acumulador + aluno.nota, 0); //Deve ser passado um valor Inicial para o acumulador, caso nao passe a conta inicial sera feita com (Objeto + Valor);
